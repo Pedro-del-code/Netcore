@@ -1,0 +1,25 @@
+# Build
+target/
+dependency-reduced-pom.xml
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# Servidor de testes local (não versionar mundos, logs nem jars de terceiros)
+/run/
+/server/
+*.log
+
+# Segredos (nunca versionar)
+.env
+*secret*
+*token*
+
+# Sistema
+.DS_Store
+Thumbs.db
