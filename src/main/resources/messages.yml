@@ -1,0 +1,76 @@
+# =====================================================================
+# NetworkCore - messages.yml (MiniMessage)
+# Placeholders aparecem como <nome>. Use [x] para argumentos de comando.
+# Se uma chave faltar, o padrão interno do plugin é usado.
+# =====================================================================
+prefix: "<dark_gray>[<gold>Network</gold>]</dark_gray> "
+
+# --- Geral ---
+no-permission: "<prefix><red>Você não tem permissão para isso."
+players-only: "<prefix><red>Este comando só pode ser usado por jogadores."
+player-not-found: "<prefix><red>Jogador <player> não encontrado."
+invalid-number: "<prefix><red>Número inválido: <value>"
+reload-done: "<prefix><green>Configurações recarregadas."
+
+# --- Entrada e saída (deixe vazio \"\" para usar a mensagem padrão do jogo) ---
+join-message: "<yellow>+ <player> entrou na network"
+quit-message: "<yellow>- <player> saiu da network"
+welcome:
+  - "<prefix><green>Bem-vindo, <white><player></white>!"
+  - "<prefix><gray>Use <gold>/modos</gold> para escolher um modo de jogo."
+welcome-bedrock:
+  - "<prefix><gray>Jogando no Bedrock? Use a bússola do inventário ou digite <gold>/modos</gold>."
+
+# --- Spawn, warps e teleporte ---
+spawn-set: "<prefix><green>Spawn definido na sua posição atual."
+teleport-wait: "<prefix><yellow>Teleportando para <destination> em <seconds>s. Não se mova!"
+teleport-cancelled: "<prefix><red>Teleporte cancelado: você se moveu."
+teleport-done: "<prefix><green>Teleportado para <destination>."
+teleport-failed: "<prefix><red>Não foi possível teleportar."
+warp-usage: "<prefix><gray>Uso: <white>/warp [nome]"
+warp-not-found: "<prefix><red>O warp <warp> não existe."
+warp-set: "<prefix><green>Warp <warp> definido."
+warp-deleted: "<prefix><green>Warp <warp> removido."
+warp-list: "<prefix><gray>Warps: <white><list>"
+warp-list-empty: "<prefix><gray>Nenhum warp definido ainda."
+warp-invalid-name: "<prefix><red>Nome inválido. Use 1 a 24 caracteres: letras minúsculas, números, - e _."
+
+# --- Menu de modos ---
+mode-unavailable: "<prefix><red>O modo <mode> ainda não está disponível."
+mode-no-permission: "<prefix><red>Você não tem acesso ao modo <mode>."
+mode-unknown: "<prefix><red>Modo desconhecido: <mode>"
+
+# --- Economia ---
+balance-self: "<prefix><gray>Seu saldo: <gold><amount>"
+balance-other: "<prefix><gray>Saldo de <white><player></white>: <gold><amount>"
+pay-usage: "<prefix><gray>Uso: <white>/pagar [jogador] [quantia]"
+pay-self: "<prefix><red>Você não pode pagar a si mesmo."
+pay-invalid-amount: "<prefix><red>A quantia deve ser maior que zero."
+pay-insufficient: "<prefix><red>Saldo insuficiente."
+pay-sent: "<prefix><green>Você enviou <gold><amount></gold> para <white><player></white>."
+pay-received: "<prefix><green>Você recebeu <gold><amount></gold> de <white><player></white>."
+eco-usage: "<prefix><gray>Uso: <white>/eco [give|take|set] [jogador] [quantia]"
+eco-done: "<prefix><green>Saldo de <white><player></white> agora é <gold><amount></gold>."
+
+# --- Missões ---
+missions-disabled: "<prefix><red>As missões estão desativadas."
+missions-empty: "<prefix><gray>Nenhuma missão disponível hoje."
+missions-header: "<prefix><gold>Missões diárias <gray>(renovam em <time_left>)"
+mission-line: "<gray> • <yellow><name></yellow> <dark_gray>-</dark_gray> <gray><description> <white>(<progress>/<amount>)</white> <gold>+<reward>"
+mission-line-done: "<gray> • <green><name></green> <dark_gray>-</dark_gray> <green>concluída</green> <gold>+<reward>"
+mission-completed: "<prefix><green>Missão concluída: <white><mission></white>! Recompensa: <gold><reward>"
+
+# --- Ranks ---
+rank-info:
+  - "<prefix><gray>Jogador: <white><player>"
+  - "<prefix><gray>Grupo: <white><group>"
+  - "<prefix><gray>Prefixo: <rank_prefix>"
+rank-unavailable: "<prefix><red>LuckPerms não está ativo; ranks indisponíveis."
+
+# --- Horário de funcionamento ---
+schedule-closed: "<red>O servidor está fechado.<newline><gray>Funcionamento: <white><open></white> às <white><close></white>."
+schedule-warning: "<prefix><yellow>Atenção: o servidor fecha em <minutes> minuto(s)!"
+
+# --- /networkcore info ---
+info-header: "<prefix><gold>NetworkCore"
+info-line: "<prefix><gray><label>: <white><value>"

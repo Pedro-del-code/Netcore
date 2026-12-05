@@ -1,0 +1,110 @@
+name: NetworkCore
+version: '${project.version}'
+main: dev.networkcore.NetworkCore
+# api-version baixo de propósito: servidores mais antigos que o valor recusam o plugin.
+# Suba este valor só se passar a usar APIs mais novas.
+api-version: '26.1'
+description: Núcleo da network - spawn, menu de modos, ranks, economia, missões e avisos.
+authors: [NetworkCore]
+load: POSTWORLD
+softdepend: [LuckPerms]
+
+commands:
+  spawn:
+    description: Teleporta para o spawn
+    usage: /spawn
+    permission: networkcore.spawn
+  setspawn:
+    description: Define o spawn na sua posição
+    usage: /setspawn
+    permission: networkcore.admin.spawn
+  warp:
+    description: Teleporta para um warp
+    usage: /warp [nome]
+    permission: networkcore.warp
+  warps:
+    description: Lista os warps
+    usage: /warps
+    permission: networkcore.warp
+  setwarp:
+    description: Cria ou atualiza um warp
+    usage: /setwarp [nome]
+    permission: networkcore.admin.warp
+  delwarp:
+    description: Remove um warp
+    usage: /delwarp [nome]
+    permission: networkcore.admin.warp
+  modos:
+    description: Abre o menu de modos ou vai direto a um modo
+    usage: /modos [modo]
+    aliases: [menu, modes]
+    permission: networkcore.menu
+  saldo:
+    description: Mostra o saldo
+    usage: /saldo [jogador]
+    aliases: [bal, balance]
+    permission: networkcore.economy.balance
+  pagar:
+    description: Envia moedas a outro jogador
+    usage: /pagar [jogador] [quantia]
+    aliases: [pay]
+    permission: networkcore.economy.pay
+  eco:
+    description: Administração da economia
+    usage: /eco [give|take|set] [jogador] [quantia]
+    permission: networkcore.admin.economy
+  missoes:
+    description: Mostra as missões diárias
+    usage: /missoes
+    aliases: [missions, quests]
+    permission: networkcore.missions
+  rank:
+    description: Mostra o rank (grupo do LuckPerms)
+    usage: /rank [jogador]
+    permission: networkcore.rank
+  networkcore:
+    description: Administração do NetworkCore
+    usage: /networkcore [reload|info]
+    aliases: [nc]
+    permission: networkcore.admin
+
+permissions:
+  networkcore.spawn:
+    default: true
+  networkcore.warp:
+    default: true
+  networkcore.menu:
+    default: true
+  networkcore.economy.balance:
+    default: true
+  networkcore.economy.pay:
+    default: true
+  networkcore.missions:
+    default: true
+  networkcore.rank:
+    default: true
+  networkcore.economy.balance.others:
+    description: Ver o saldo de outros jogadores
+    default: op
+  networkcore.teleport.bypass:
+    description: Teleporta sem esperar o atraso configurado
+    default: op
+  networkcore.schedule.bypass:
+    description: Entra e permanece no servidor fora do horário de funcionamento
+    default: op
+  networkcore.admin.spawn:
+    default: op
+  networkcore.admin.warp:
+    default: op
+  networkcore.admin.economy:
+    default: op
+  networkcore.admin:
+    description: Acesso administrativo completo ao NetworkCore
+    default: op
+    children:
+      networkcore.admin.spawn: true
+      networkcore.admin.warp: true
+      networkcore.admin.economy: true
+      networkcore.economy.balance.others: true
+      networkcore.teleport.bypass: true
+      networkcore.schedule.bypass: true

@@ -1,0 +1,34 @@
+# Roteiro de comandos do LuckPerms para a network.
+# Execute no console do servidor ou como op. Adapte nomes, cores e permissões.
+# Prefixos usam '&' (cores hexadecimais: &#RRGGBB). O NetworkCore mostra o prefixo no chat e no TAB.
+
+# 1) Grupos (o grupo "default" já existe)
+lp creategroup vip
+lp creategroup moderador
+lp creategroup admin
+
+# 2) Pesos (maior peso vence na escolha do prefixo)
+lp group default setweight 1
+lp group vip setweight 10
+lp group moderador setweight 50
+lp group admin setweight 100
+
+# 3) Herança
+lp group vip parent add default
+lp group moderador parent add vip
+lp group admin parent add moderador
+
+# 4) Prefixos
+lp group default meta setprefix 1 "&7[Membro] "
+lp group vip meta setprefix 10 "&6[VIP] "
+lp group moderador meta setprefix 50 "&2[Mod] "
+lp group admin meta setprefix 100 "&c[Admin] "
+
+# 5) Permissões do NetworkCore para a equipe
+lp group moderador permission set networkcore.teleport.bypass true
+lp group moderador permission set networkcore.schedule.bypass true
+lp group moderador permission set networkcore.economy.balance.others true
+lp group admin permission set networkcore.admin true
+
+# 6) Atribuir um grupo a um jogador (para Bedrock, use o nome com o prefixo, ex.: .Fulano)
+lp user NomeDoJogador parent set vip

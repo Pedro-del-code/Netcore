@@ -1,0 +1,204 @@
+# =====================================================================
+# NetworkCore - config.yml
+# Edite e use /networkcore reload (sem recompilar).
+# Textos usam MiniMessage: https://docs.advntr.dev/minimessage/format.html
+# A tag <prefix> insere o prefixo definido em messages.yml.
+# =====================================================================
+
+# --- Detecção de jogadores Bedrock -----------------------------------
+# O Floodgate adiciona este prefixo ao nome dos jogadores Bedrock
+# (padrão "."). Deve ser IGUAL ao "username-prefix" do config do Floodgate.
+# Deixe vazio ("") para desativar a detecção.
+bedrock:
+  username-prefix: "."
+
+# --- Spawn -----------------------------------------------------------
+spawn:
+  # Quando levar o jogador ao spawn ao entrar: ALWAYS | FIRST_JOIN | NEVER
+  on-join: FIRST_JOIN
+  # Renascer no spawn quando não há cama/âncora de respawn
+  on-respawn: true
+
+# --- Teleporte -------------------------------------------------------
+teleport:
+  # Segundos de espera antes de teleportar (0 = imediato)
+  # Quem tem a permissão networkcore.teleport.bypass não espera.
+  delay-seconds: 3
+  # Cancela o teleporte se o jogador sair do bloco onde estava
+  cancel-on-move: true
+
+# --- Item de menu (bússola) -----------------------------------------
+# Facilita o acesso no Bedrock (toque no item) sem digitar comandos.
+join-item:
+  enabled: true
+  give-on-join: true
+  slot: 4                 # 0 a 8 (hotbar)
+  material: COMPASS
+  name: "<gold><bold>Selecionar Modo"
+  lore:
+    - "<gray>Use este item para abrir"
+    - "<gray>o menu de modos de jogo."
+  prevent-drop: true
+
+# --- Menu de modos ---------------------------------------------------
+# Menu de baú: funciona no Java e no Bedrock (via Geyser).
+# Cada modo teleporta para um warp. Crie os warps com /setwarp [nome].
+menu:
+  title: "<dark_gray>Modos de Jogo"
+  rows: 3                 # 1 a 6
+  filler: GRAY_STAINED_GLASS_PANE   # vazio ("") para não preencher
+  modes:
+    survival:
+      slot: 10
+      material: GRASS_BLOCK
+      name: "<green><bold>Survival"
+      label: "Survival"   # texto simples usado nas mensagens
+      lore:
+        - "<gray>Sobreviva, construa e explore."
+      warp: survival
+      permission: ""      # opcional: exige esta permissão
+    skyblock:
+      slot: 12
+      material: SAND
+      name: "<aqua><bold>SkyBlock"
+      label: "SkyBlock"
+      lore:
+        - "<gray>Comece em uma ilha no céu."
+      warp: skyblock
+      permission: ""
+    pvp:
+      slot: 14
+      material: IRON_SWORD
+      name: "<red><bold>PvP"
+      label: "PvP"
+      lore:
+        - "<gray>Combate entre jogadores."
+      warp: pvp
+      permission: ""
+    parkour:
+      slot: 16
+      material: LEATHER_BOOTS
+      name: "<yellow><bold>Parkour"
+      label: "Parkour"
+      lore:
+        - "<gray>Percursos de salto e velocidade."
+      warp: parkour
+      permission: ""
+    minigames:
+      slot: 22
+      material: FIREWORK_ROCKET
+      name: "<light_purple><bold>Minigames"
+      label: "Minigames"
+      lore:
+        - "<gray>Outros jogos da network."
+      warp: minigames
+      permission: ""
+
+# --- Ranks (integração com LuckPerms) -------------------------------
+# Prefixo e sufixo vêm do LuckPerms (meta). Sem LuckPerms, ficam vazios.
+# Placeholders: <prefix> <suffix> <name> <message>
+ranks:
+  chat-format:
+    enabled: true
+    format: "<prefix><name><suffix><dark_gray> » <white><message>"
+  tab-format:
+    enabled: true
+    format: "<prefix><name>"
+
+# --- Economia --------------------------------------------------------
+# Valores inteiros (sem centavos) para evitar erros de arredondamento.
+economy:
+  currency-singular: "moeda"
+  currency-plural: "moedas"
+  starting-balance: 100
+  max-balance: 1000000000000
+  autosave-seconds: 60
+
+# --- Missões diárias -------------------------------------------------
+# Tipos: BREAK_BLOCK (target = nome do Material), KILL_MOB (target = nome
+# do EntityType), KILL_PLAYER. "target" é opcional (vazio = qualquer).
+# Todo dia, daily-count missões do "pool" são sorteadas (igual para todos).
+missions:
+  enabled: true
+  timezone: "America/Sao_Paulo"
+  daily-count: 3
+  pool:
+    pedreiro:
+      name: "Pedreiro"
+      description: "Quebre 100 blocos de pedra"
+      type: BREAK_BLOCK
+      target: STONE
+      amount: 100
+      reward: 150
+    lenhador:
+      name: "Lenhador"
+      description: "Quebre 40 troncos de carvalho"
+      type: BREAK_BLOCK
+      target: OAK_LOG
+      amount: 40
+      reward: 100
+    escavador:
+      name: "Escavador"
+      description: "Quebre 200 blocos de qualquer tipo"
+      type: BREAK_BLOCK
+      target: ""
+      amount: 200
+      reward: 200
+    cacador:
+      name: "Caçador"
+      description: "Derrote 20 monstros"
+      type: KILL_MOB
+      target: ""
+      amount: 20
+      reward: 150
+    cacador_zumbi:
+      name: "Anti-zumbi"
+      description: "Derrote 15 zumbis"
+      type: KILL_MOB
+      target: ZOMBIE
+      amount: 15
+      reward: 120
+    duelista:
+      name: "Duelista"
+      description: "Derrote 3 jogadores"
+      type: KILL_PLAYER
+      target: ""
+      amount: 3
+      reward: 250
+
+# --- Avisos automáticos ---------------------------------------------
+announcements:
+  enabled: true
+  interval-seconds: 300
+  random-order: false
+  messages:
+    - "<prefix><yellow>Dica: use <gold>/modos</gold> para escolher um modo de jogo."
+    - "<prefix><yellow>Complete as <gold>/missoes</gold> diárias para ganhar moedas."
+    - "<prefix><yellow>Use <gold>/saldo</gold> para ver suas moedas."
+
+# --- Eventos agendados -----------------------------------------------
+# "time" SEMPRE entre aspas (ex.: "18:00"), senão o YAML interpreta errado.
+# "days": lista de dias em inglês (MONDAY...SUNDAY); vazia = todos os dias.
+# "commands": comandos executados pelo console (sem a barra) - use com cuidado.
+events:
+  enabled: true
+  timezone: "America/Sao_Paulo"
+  scheduled:
+    noite_pvp:
+      time: "18:00"
+      days: [SATURDAY, SUNDAY]
+      message: "<prefix><red><bold>Evento!</bold> <yellow>A arena PvP está aberta. Use /modos."
+      commands: []
+
+# --- Horário de funcionamento ---------------------------------------
+# O plugin NÃO liga/desliga o servidor (isso é no painel da hospedagem).
+# Ele avisa os jogadores, expulsa quem estiver online após o fechamento e
+# barra entradas fora do horário. Ops e quem tem networkcore.schedule.bypass
+# ignoram o horário. Desative em schedule.enabled enquanto estiver testando.
+schedule:
+  enabled: true
+  timezone: "America/Sao_Paulo"
+  open: "06:00"
+  close: "21:00"
+  warn-minutes: [15, 5, 1]
+  kick-at-close: true
